@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath fill='%2364c4ff' d='M3 9 16 4l13 5-13 5zM3 23l13 5 13-5-4-1.5L16 25l-9-3.5z'/%3E%3Cpath fill='%23ffaa4a' d='M3 16l5-2 8 3 8-3 5 2-13 5z'/%3E%3C/svg%3E">
+  <title>GeoSelect · WACV 2027 | Chenhao Wei</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="How do you choose a layer in a frozen vision model? Explore GeoSelect's patch geometry across 12 layers and compare its results with supervised layer selection.">
+  <link rel="canonical" href="https://chenhao.phd/research/geoselect/">
+  <meta property="og:title" content="GeoSelect · WACV 2027 Oral">
+  <meta property="og:description" content="Explore how the geometry of image patches helps select a layer without training a probe or using target labels.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chenhao.phd/research/geoselect/">
+  <meta property="og:image" content="https://chenhao.phd/research/geoselect/layers.webp">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="geist.woff2">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Project navigation">
+    <a href="https://chenhao.phd/" class="back" aria-label="Back to Chenhao Wei’s homepage">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Chenhao Wei
+    </a>
+    <div class="navlinks"><a href="#method">Method</a><a href="#results">Results</a><a href="#cite">Cite</a></div>
+  </nav>
+</header>
+<main>
+  <div class="dark">
+    <section class="intro wrap" aria-labelledby="title">
+      <div class="headline">
+        <a href="https://wacv.thecvf.com/virtual/2027/poster/2700" class="venue">WACV 2027 <span>/</span> Oral presentation <span class="up">↗</span></a>
+        <h1 id="title">Geo<span>Select</span></h1>
+        <p class="paper-title">Training-Free, Label-Free Layer Selection for Frozen Vision Foundation Models via Patch-Token Geometry</p>
+      </div>
+      <img src="layers.webp" width="1254" height="1254" fetchpriority="high" class="cover" alt="Conceptual illustration of a point-cloud living room on the selected layer of a frozen vision model.">
+      <div class="byline">
+        <p class="authors"><span>Yan Wen</span>, <span>Siheng Wang</span>, <span>Ruihai Wu</span>, <span>Guang Yang</span>, <a href="https://chenhao.phd/">Chenhao Wei</a>, <span>Jingyu Sun</span>, <span>Junhao Dong</span>, <span>Hongbo Zhang</span>, <span>Runhao Li</span>, <span>Zhengtao Yao</span></p>
+        <div class="actions">
+          <a class="cta" href="#method">Explore layers <span aria-hidden="true">↓</span></a>
+          <a class="pdf" href="poster.pdf" target="_blank" rel="noopener">Poster PDF <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="method wrap" id="method" aria-labelledby="method-title">
+    <p class="kicker">Method</p>
+    <div class="section-head">
+      <h2 id="method-title">Which layer should a decoder use?</h2>
+      <p>Even with a frozen model, the layer you choose can change the result. On NYU Depth v2, the last layer of DINOv3-S gives <b>13.9%</b> depth accuracy (δ₁). Layer 9 gives <b>59.7%</b>. GeoSelect finds it using unlabeled images.</p>
+    </div>
+
+    <figure class="experiment" id="demo">
+      <div class="lab-top">
+        <div>
+          <h3>Explore the patch features</h3>
+          <p>DINOv2-S/14 <span>·</span> 12 layers <span>·</span> 6 photos</p>
+        </div>
+        <div id="controls" hidden>
+          <button type="button" id="play"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1L13 7L2 13Z"/></svg><span>Play layers</span></button>
+          <button type="button" id="best">Best layer</button>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="photo">
+          <img src="room.webp" alt="A room with the window patches selected in orange." width="1440" height="1080" loading="lazy">
+          <span class="window"></span>
+        </div>
+        <svg class="flow" viewBox="0 0 70 24" fill="none" aria-hidden="true"><path d="M0 12H68M55 1L68 12L55 23" stroke="currentColor" stroke-width="2.3"/></svg>
+        <div class="cloud">
+          <canvas id="cloud" width="480" height="380" aria-label="Projected patch vectors from one image. Orange points represent the window."></canvas>
+        </div>
+        <aside class="readout">
+          <h4 id="layer-name" aria-live="polite" aria-atomic="true">Layer 7</h4>
+          <dl>
+            <div><dt>Effective rank</dt><dd id="rank">46.39</dd></div>
+            <div><dt>Curvature</dt><dd id="bend">0.173</dd></div>
+            <div><dt>Score</dt><dd id="score">1.577</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="chart" hidden>
+        <div class="chart-caption"><b>Score by layer</b> <span>Tap a bar to switch layers</span></div>
+        <div id="bars" role="group" aria-label="Layer scores"></div>
+      </div>
+      <p id="fallback">Layer 7 scores highest in this example. <a href="poster.pdf">See the layer scores on the poster.</a></p>
+      <figcaption>The orange points trace the window. Each dot is one of 1,344 patches from this photo, projected into 3D with PCA. We compute scores on all 8,064 patch vectors from six photos, before projection. This small demo uses a different model from the depth example above.</figcaption>
+    </figure>
+    <div class="why">
+      <div>
+        <h3>One pass per image</h3>
+        <p>At each layer, we keep the patch tokens, remove special tokens and normalize each vector. We pool them across the images to describe that layer.</p>
+      </div>
+      <div>
+        <h3>Two geometric signals</h3>
+        <p>Effective rank measures how many directions carry variation. We use each patch’s two nearest neighbors to estimate local dimension and penalize sharp bends in that profile across layers.</p>
+      </div>
+      <div>
+        <h3>One layer to train on</h3>
+        <p>We standardize both signals across layers, then select the highest score. We chose the weight once on DINOv2-L with ADE20K. Selecting a layer needs no target labels or probe training.</p>
+        <p class="formula">Score = z(rank) − 0.3 z(curvature)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="results wrap" id="results" aria-labelledby="results-title">
+    <p class="kicker">Results</p>
+    <div class="comparison">
+      <div class="story">
+        <h2 id="results-title">How does it compare with a supervised search?</h2>
+        <p>GeoSelect matched or beat a short supervised search in <b>17 of 18 settings</b>. The search trains a probe for 200 steps per layer. GeoSelect uses 80,000 unlabeled patch vectors per layer. Both methods then train the selected probe for 2,000 steps with labels.</p>
+        <p>A layer that leads early can fall behind. On Cityscapes with DINOv2-L, the short search chose layer 20 (48.9% mIoU). GeoSelect chose layer 22 (51.0%).</p>
+        <p>The mean score ratio was <b>1.048</b> against the short search and <b>0.999</b> against a longer, 2,000-step supervised search.</p>
+      </div>
+      <figure class="matrix">
+        <table aria-describedby="matrix-note">
+          <caption>Final score ratio<span>GeoSelect / 200-step search</span></caption>
+          <thead><tr><th scope="col">Backbone</th><th scope="col">ADE20K</th><th scope="col">Cityscapes</th><th scope="col">NYU Depth</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DINOv3-S</th><td>1.039</td><td>1.015</td><td class="tie">1.000</td></tr>
+            <tr><th scope="row">DINOv3-L</th><td class="sig">1.612<sup>*</sup></td><td>1.099</td><td>1.013</td></tr>
+            <tr><th scope="row">DINOv2-L</th><td>1.044</td><td class="sig">1.043<sup>*</sup></td><td>1.004</td></tr>
+            <tr><th scope="row">SigLIP 2-L</th><td>1.040</td><td>1.006</td><td>1.006</td></tr>
+            <tr><th scope="row">AIMv2-L</th><td>1.014</td><td>1.005</td><td>1.003</td></tr>
+            <tr><th scope="row">V-JEPA 2-L</th><td>1.037</td><td class="loss">0.872</td><td>1.015</td></tr>
+          </tbody>
+        </table>
+        <figcaption id="matrix-note">Ratios above 1 favor GeoSelect. We tested three seeds per setting. We measure mIoU on ADE20K and Cityscapes, and δ₁ on NYU Depth v2. Asterisks mark the two gains that remain significant after Holm correction.</figcaption>
+      </figure>
+    </div>
+    <div class="comparison speed">
+      <div class="story">
+        <h3>7.4× faster layer selection</h3>
+        <p>On a 24-layer model with 224 × 224 inputs and one NVIDIA A100, selection took 22.2 seconds instead of 163.2. With final probe training included, the speedup was <b>2.7×</b>.</p>
+      </div>
+      <figure class="times">
+        <div class="legend"><span>Layer selection</span><span>Final probe training</span></div>
+        <p>Short supervised search <b>223.2 s</b></p>
+        <div class="timing" aria-hidden="true"><span style="width:73.118%"></span><i></i></div>
+        <p>GeoSelect <b>82.2 s</b></p>
+        <div class="timing" aria-hidden="true"><span style="width:9.946%"></span><i></i></div>
+        <figcaption>Training the final probe took 60 seconds for each method.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="cite wrap" id="cite" aria-labelledby="cite-title">
+    <div class="cite-title"><h2 id="cite-title">Cite GeoSelect</h2><button type="button" id="copy" hidden>Copy BibTeX</button></div>
+    <pre><code id="bib">@inproceedings{wen2027geoselect,
+  title = {{GeoSelect}: Training-Free, Label-Free Layer Selection for Frozen Vision Foundation Models via Patch-Token Geometry},
+  author = {Wen, Yan and Wang, Siheng and Wu, Ruihai and Yang, Guang and Wei, Chenhao and Sun, Jingyu and Dong, Junhao and Zhang, Hongbo and Li, Runhao and Yao, Zhengtao},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year = {2027},
+  url = {https://wacv.thecvf.com/virtual/2027/poster/2700}
+}</code></pre>
+    <p id="copy-feedback" role="status"></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="back" href="https://chenhao.phd/">← Chenhao Wei’s homepage</a>
+    <a href="https://wacv.thecvf.com/virtual/2027/poster/2700">WACV 2027 ↗</a>
+    <a href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0">Room photo · Unsplash ↗</a>
+  </div>
+</footer>
+</body>
+</html>
