@@ -50,7 +50,7 @@ The [Vite plugin](scripts/research-index.js) sorts projects by publication month
 │   │   ├── cover-about-me.jpg
 │   │   ├── cover-blog.jpg
 │   │   ├── cover-research.svg
-│   │   └── cover-scholar.svg
+│   │   └── cover-pub.jpg
 │   ├── research/          # Static project pages and thumbnails
 │   ├── CNAME              # GitHub Pages custom domain
 │   └── .nojekyll          # GitHub Pages config
