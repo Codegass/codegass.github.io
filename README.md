@@ -2,12 +2,23 @@
 
 A static website built with Vite featuring an interactive book navigation interface and a full-featured blog system with three-column layout, math rendering, and footnotes.
 
+## Adding a research project
+
+The Research book opens `/research/`. The homepage shows the three most recent projects from the same list. The Scholar book opens Google Scholar.
+
+1. For a local project, put the static page in `public/research/<slug>/index.html` with its assets alongside it. Use a lowercase slug with hyphens. An existing external project can link directly to its HTTPS address.
+2. Copy one record in [src/data/research.json](src/data/research.json). Set the title, venue, publication month (`YYYY-MM`), URL, thumbnail, summary and resource links. The optional `note` can indicate an oral presentation. Image paths start at the public root. A landscape image with an 8:5 aspect ratio fits the index.
+3. Run `npm run dev` and check both `/` and `/research/`. Reload after editing the JSON. Run `npm run build` to generate the static site for publication.
+
+The [Vite plugin](scripts/research-index.js) sorts projects by publication month, newest first. Projects in the same month keep their order in the file. All entries stay in the research directory even when they leave the homepage.
+
 ## Project Structure
 
 ```
 ├── src/                    # Source code
 │   ├── pages/             # HTML pages
 │   │   ├── index.html     # Home page with 4 book navigation
+│   │   ├── research/index.html # Project directory
 │   │   ├── about.html     # About Me section
 │   │   ├── blog.html      # Blog section
 │   │   ├── publication.html # Publication section
@@ -18,12 +29,14 @@ A static website built with Vite featuring an interactive book navigation interf
 │   │   ├── article.js     # Article page logic
 │   │   └── python-highlight-enhancer.js # Python syntax enhancement
 │   ├── data/              # Development data
+│   │   ├── research.json   # Research project list
 │   │   └── blog-posts.json # Auto-generated blog metadata (dev)
 │   └── styles/            # CSS styles
 │       ├── main.css       # Main styles with 12-column grid system
 │       ├── blog.css       # Blog-specific styles
 │       └── infinity-icon.css # Infinity icon animation styles
 ├── scripts/               # Build scripts
+│   ├── research-index.js  # Static project lists for home and research
 │   └── generate-blog-metadata.js # Blog metadata generator
 ├── public/                # Static assets
 │   ├── blog/              # Blog markdown files
@@ -36,8 +49,9 @@ A static website built with Vite featuring an interactive book navigation interf
 │   ├── images/            # Image assets
 │   │   ├── cover-about-me.jpg
 │   │   ├── cover-blog.jpg
-│   │   ├── cover-code.jpg
-│   │   └── cover-pub.jpg
+│   │   ├── cover-research.svg
+│   │   └── cover-scholar.svg
+│   ├── research/          # Static project pages and thumbnails
 │   ├── CNAME              # GitHub Pages custom domain
 │   └── .nojekyll          # GitHub Pages config
 ├── dist/                  # Build output (git ignored)

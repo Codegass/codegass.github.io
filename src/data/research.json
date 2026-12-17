@@ -1,0 +1,42 @@
+[
+  {
+    "title": "GeoSelect",
+    "date": "2027-01",
+    "venue": "WACV",
+    "note": "Oral",
+    "url": "/research/geoselect/",
+    "image": "/research/geoselect/layers.webp",
+    "summary": "Which layer of a frozen vision model should you use? GeoSelect uses the geometry of image patches to choose a layer without labels or training.",
+    "links": {
+      "Project": "/research/geoselect/",
+      "Poster": "/research/geoselect/poster.pdf?v=5db732e2e4",
+      "WACV": "https://wacv.thecvf.com/virtual/2027/poster/2700"
+    }
+  },
+  {
+    "title": "AAA Test Structure",
+    "date": "2026-10",
+    "venue": "IEEE TSE",
+    "url": "https://doi.org/10.1109/TSE.2026.3710992",
+    "image": "/research/art/aaa.svg",
+    "summary": "How do developers arrange, act and assert in unit tests? We studied open-source Java projects and repeated the study at Envestnet.",
+    "links": {
+      "Industry study": "https://doi.org/10.1109/TSE.2026.3710992",
+      "Original study": "https://doi.org/10.1109/TSE.2025.3537337",
+      "Data": "https://github.com/Codegass/Unit-Test-Empricial-Study-from-AAA-Perspective"
+    }
+  },
+  {
+    "title": "Setup Agent",
+    "date": "2026-04",
+    "venue": "ICSE-NIER",
+    "url": "https://www.setupagent.work/",
+    "image": "/research/art/setup-agent.webp",
+    "summary": "Give Setup Agent a repository URL. It sets up the environment, builds the project and runs the tests.",
+    "links": {
+      "Project": "https://www.setupagent.work/",
+      "Paper": "https://doi.org/10.1145/3786582.3786818",
+      "Code": "https://github.com/Codegass/Setup-Agent"
+    }
+  }
+]

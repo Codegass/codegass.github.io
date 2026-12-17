@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="423" height="640" viewBox="0 0 423 640">
+  <title>Research by Chenhao Wei</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102741"/>
+      <stop offset=".62" stop-color="#214473"/>
+      <stop offset="1" stop-color="#070f29"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ff9b6b" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#e96870" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffdf90"/>
+      <stop offset=".55" stop-color="#ff8657"/>
+      <stop offset="1" stop-color="#eb4261"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0.1" y2="1">
+      <stop stop-color="#4a759d"/><stop offset=".45" stop-color="#2b4973"/><stop offset="1" stop-color="#132444"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".32" y2="1">
+      <stop stop-color="#124880"/><stop offset="1" stop-color="#080f21"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="1" y2="0">
+      <stop stop-color="#6687fa"/><stop offset=".36" stop-color="#5ba7fb"/>
+      <stop offset=".75" stop-color="#6ce8f9"/><stop offset="1" stop-color="#978eff"/>
+    </linearGradient>
+    <path id="star" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13" fill="#fff6d4"/>
+    <path id="far" d="M-40 374Q25 367 90 314T243 369T492 303V690H-40Z"/>
+    <path id="near" d="M-40 467C85 365 110 523 255 390S411 357 495 378V800H-40Z"/>
+    <path id="front" d="M-70 555C115 320 164 622 320 505S481 516 530 552V850H-70Z"/>
+  </defs>
+  <rect width="423" height="640" fill="url(#sky)"/>
+  <circle cx="240" cy="348" r="198" fill="url(#light)"/>
+  <text x="41" y="128" font-family="Arial, sans-serif" font-size="86" font-weight="bold" letter-spacing="-4" fill="#fbf8eb" textLength="356" lengthAdjust="spacingAndGlyphs">Research</text>
+  <text x="48" y="171" font-family="Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="4.4" fill="#b5def8">CHENHAO WEI</text>
+  <use href="#star" transform="translate(104 253) scale(.82)"/>
+  <use href="#star" transform="translate(363 214) scale(.5)"/>
+  <g fill="#c9efff">
+    <circle cx="80" cy="224" r="2.2"/><circle cx="330" cy="254" r="1.7"/>
+    <circle cx="384" cy="283" r="2"/><circle cx="164" cy="212" r="1.8"/>
+    <circle cx="133" cy="285" r="1.6"/><circle cx="74" cy="296" r="1.5"/>
+  </g>
+  <circle cx="236" cy="335" r="97" fill="url(#sun)"/>
+  <g stroke="#b4c7ff" stroke-width="1.6" fill="url(#dusk)">
+    <use href="#far"/><use href="#far" x="5" y="8"/><use href="#far" x="10" y="16"/>
+    <use href="#far" x="15" y="24"/><use href="#far" x="20" y="32"/><use href="#far" x="25" y="40"/>
+    <use href="#far" x="30" y="48"/><use href="#far" x="35" y="56"/><use href="#far" x="38" y="64"/>
+  </g>
+  <g stroke="url(#ridge)" stroke-width="2.7" fill="url(#sea)">
+    <use href="#near"/><use href="#near" x="-6" y="9"/><use href="#near" x="-12" y="18"/>
+    <use href="#near" x="-18" y="27"/><use href="#near" x="-24" y="36"/><use href="#near" x="-30" y="45"/>
+    <use href="#near" x="-36" y="54"/><use href="#near" x="-42" y="63"/><use href="#near" x="-48" y="72"/>
+    <use href="#near" x="-54" y="81"/><use href="#near" x="-60" y="90"/><use href="#near" x="-66" y="99"/>
+  </g>
+  <g stroke="url(#ridge)" stroke-width="3" fill="url(#sea)">
+    <use href="#front"/><use href="#front" x="3" y="11"/><use href="#front" x="6" y="22"/>
+    <use href="#front" x="9" y="33"/><use href="#front" x="12" y="44"/><use href="#front" x="15" y="55"/>
+    <use href="#front" x="18" y="66"/><use href="#front" x="21" y="77"/><use href="#front" x="24" y="88"/>
+    <use href="#front" x="27" y="99"/><use href="#front" x="30" y="110"/><use href="#front" x="33" y="121"/>
+    <use href="#front" x="36" y="132"/><use href="#front" x="39" y="143"/><use href="#front" x="42" y="154"/>
+    <use href="#front" x="45" y="165"/><use href="#front" x="48" y="176"/>
+  </g>
+</svg>

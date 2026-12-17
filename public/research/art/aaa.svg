@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <title>Arrange, Act, Assert</title>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#87352c" opacity=".45"/>
+    </pattern>
+    <path id="letter" d="M0 0H69L145-217L221 0H290L188-268H102Z M92-88H198L216-37H74Z"/>
+    <clipPath id="mask"><use href="#letter"/></clipPath>
+  </defs>
+  <rect width="800" height="500" fill="#fb764c"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <g transform="translate(93 350)">
+    <use href="#letter" fill="#ffecc5"/>
+    <use href="#letter" x="162" fill="#ffbb46"/>
+    <use href="#letter" x="324" fill="#162d44"/>
+    <g clip-path="url(#mask)"><use href="#letter" x="162" fill="#ea5126"/></g>
+    <g transform="translate(162)" clip-path="url(#mask)"><use href="#letter" x="162" fill="#77405f"/></g>
+  </g>
+  <g font-family="monospace" font-size="22" letter-spacing="2" text-anchor="middle" font-weight="bold" fill="#1a2038">
+    <text x="238" y="410">ARRANGE</text><text x="400" y="410">ACT</text><text x="562" y="410">ASSERT</text>
+  </g>
+</svg>
