@@ -1,37 +1,95 @@
-// The examples use one fictional Cart API so only the test structure changes.
+// Each snippet illustrates the structure with the same fictional shopping cart.
+// Counts are tags from the 2025 workbook across all seven open-source projects.
 const setup = ['arrange', '  Cart cart = new Cart();'];
 const add = ['act', '  cart.add("book");'];
 const check = ['assert', '  assertEquals(1, cart.size());'];
 const examples = {
-  classic: {
-    steps: [setup, add, check],
-    explanation: 'Start with an empty cart, add one book, then check that the cart contains one item.'
-  },
   multiple: {
-    steps: [setup, add, check, ['act', '  cart.add("pen");'], ['assert', '  assertEquals(2, cart.size());']],
-    explanation: 'After checking the first addition, the test adds another item and checks again. The second action depends on the state left by the first.'
-  },
-  missing: {
-    steps: [setup, add],
-    explanation: 'The test ends after adding the book. If the cart silently drops the item, this test will still pass.'
+    method: 'addItems',
+    count: 130,
+    steps: [setup, add, check, ['arrange', '  cart = new Cart();'], ['act', '  cart.add("pen");'], check],
+    explanation: 'The test starts over with a second cart. Give each scenario its own test, or parameterize the item so each run has one setup, one action and one check.'
   },
   early: {
+    method: 'addBook',
+    count: 15,
     steps: [setup, ['assert', '  assertTrue(cart.isEmpty());'], add, check],
-    explanation: 'The first assertion checks the starting state. If it fails, the test never reaches the add operation it was written to exercise.'
+    explanation: 'The first assertion tests the constructor before the cart receives a book. Check the initial state in its own test so this one focuses on adding an item.'
+  },
+  missing: {
+    method: 'addBook',
+    count: 26,
+    steps: [setup, add],
+    explanation: 'This test tells us how to add a book but leaves the expected outcome unstated. Check that the cart contains exactly one item after the addition.'
+  },
+  quit: {
+    method: 'addBook',
+    count: 3,
+    steps: [
+      ['arrange', '  Cart cart = loadFixture();'],
+      ['arrange', '  if (cart == null) return;'],
+      add, check
+    ],
+    explanation: 'The test returns silently when the fixture is missing. Use a test assumption to mark a genuine skip. If the fixture is required, report the setup failure.'
+  },
+  acts: {
+    method: 'addAndRemove',
+    count: 2,
+    steps: [setup, add, ['act', '  cart.remove("book");'], ['assert', '  assertTrue(cart.isEmpty());']],
+    explanation: 'Adding and removing share a single check. To test removal on its own, start with a cart that already contains a book. Test addition separately.'
+  },
+  suppressed: {
+    method: 'addBook',
+    count: 4,
+    steps: [
+      setup,
+      ['act', '  try {'],
+      ['act', '    cart.add("book");'],
+      ['act', '  } catch (CartException e) {'],
+      ['act', '    e.printStackTrace();'],
+      ['act', '  }'],
+      check
+    ],
+    explanation: 'The catch block logs an unexpected exception and continues to the size check. Let the exception reach the test runner so the report identifies the action that stopped.'
+  },
+  obscure: {
+    method: 'addBook',
+    count: 8,
+    steps: [
+      setup, add,
+      ['assert', '  boolean valid = false;'],
+      ['assert', '  if (cart.size() == 1) {'],
+      ['assert', '    valid = true;'],
+      ['assert', '  }'],
+      ['assert', '  assertTrue(valid);']
+    ],
+    explanation: 'A branch and a flag hide the expected size. Replace them with assertEquals(1, cart.size()) so readers can see the expected and actual values together.'
+  },
+  classic: {
+    method: 'addBook',
+    steps: [setup, add, check],
+    explanation: 'One test describes one scenario. Start with an empty cart, add one book, then check that the cart contains exactly one item.'
   }
 };
 
-const choices = document.querySelector('.choices');
+const choices = document.querySelector('#example .choices');
 const code = document.querySelector('#code');
-const buttons = choices.querySelectorAll('button');
+const buttons = [...choices.querySelectorAll('button[data-case]')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function showExample(key) {
-  const { steps, explanation } = examples[key];
-  const lines = [['', '@Test'], ['', 'void addBook() {'], ...steps, ['', '}']];
-  buttons.forEach(button => {
-    button.setAttribute('aria-pressed', String(button.dataset.case === key));
-  });
+  const { method, count, steps, explanation } = examples[key];
+  const lines = [['', '@Test'], ['', 'void ' + method + '() {'], ...steps, ['', '}']];
+  const current = buttons.find(button => button.dataset.case === key);
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button === current));
+  }
+  const phase = current.querySelector('small')?.textContent;
+  const group = phase ? phase + ' block' : 'AAA deviation';
+  document.querySelector('#case-meta').textContent = count
+    ? group + ' · ' + count + ' tags in 735 tests'
+    : 'Reference · One scenario';
+  document.querySelector('#case-title').textContent = current.firstChild.textContent.trim();
   code.replaceChildren(...lines.map(([role, text]) => {
     const row = document.createElement('span');
     row.className = ('line ' + role).trim();
@@ -48,22 +106,47 @@ function showExample(key) {
     code.animate([{opacity: .6, transform: 'translateY(5px)'}, {opacity: 1, transform: 'none'}], {duration: 230, easing: 'ease-out'});
   }
 }
+
 function exampleURL(key) {
   const url = new URL(location.href);
-  if (key === 'classic') url.searchParams.delete('case');
-  else url.searchParams.set('case', key);
+  url.searchParams.set('case', key);
   url.hash = 'example';
   return url;
 }
 
 function restoreExample() {
   const key = new URLSearchParams(location.search).get('case');
-  showExample(Object.hasOwn(examples, key) ? key : 'classic');
+  showExample(Object.hasOwn(examples, key) ? key : 'multiple');
 }
-buttons.forEach(button => button.addEventListener('click', () => {
+
+function choose(button) {
   showExample(button.dataset.case);
-  history.replaceState(null, '', exampleURL(button.dataset.case));
-}));
+  history.replaceState(history.state, '', exampleURL(button.dataset.case));
+  // On a phone the editor is below the controls. Reveal its title and first lines.
+  if (window.innerWidth <= 905 && code.getBoundingClientRect().top > innerHeight - 120) {
+    choices.scrollIntoView({ block: 'start' });
+  }
+}
+
+buttons.forEach((button, index) => {
+  button.addEventListener('click', () => choose(button));
+  button.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    let next;
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'ArrowDown': next = (index + 1) % buttons.length; break;
+      case 'ArrowLeft':
+      case 'ArrowUp': next = (index + buttons.length - 1) % buttons.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = buttons.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    buttons[next].focus();
+    choose(buttons[next]);
+  });
+});
 restoreExample();
 window.addEventListener('popstate', restoreExample);
 choices.hidden = false;

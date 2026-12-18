@@ -1,0 +1,161 @@
+/* The editorial opening and interactive short use the same type and palette. */
+#title { font-size: min(6.85vw, 91px); line-height: .99; }
+#title em { font-size: 1.12em; }
+#watch svg { transition: transform .24s; }
+#watch:hover svg { transform: translateX(2px); }
+.architecture { padding: clamp(35px, 4vw, 62px) 0 clamp(60px, 6vw, 90px); border-bottom: 1px solid var(--rule); }
+.transport { gap: 24px; }
+.transport > button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; }
+.toggle { background: var(--paper); color: #0b2031; }
+.toggle:hover { background: var(--yellow); }
+.restart { border: 1px solid #f8f5e977; }
+.restart:hover { color: var(--yellow); border-color: currentColor; }
+.toggle:not([data-playing]) .pause-glyph, .toggle[data-playing] .play-glyph { display: none; }
+.chapters { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.chapters button { position: relative; min-height: 46px; font-weight: 510; text-align: left; color: var(--soft); font-size: 14px; }
+.chapters button::before, .chapters button::after {
+  content: '';
+  display: block;
+  height: 4px;
+  background: #49606e;
+  position: absolute;
+  inset: 0 0 auto;
+}
+.chapters button::after { background: var(--coral); transform-origin: left; transform: scaleX(var(--played, 0)); }
+.chapters button[aria-current=step], .chapters button:hover { color: #ffab88; }
+.film-intro, .takeaway { display: grid; grid-template-columns: 50% 45%; align-items: end; gap: 5%; }
+.film-intro { margin-bottom: clamp(20px, 1.9vw, 30px); }
+.film-intro .eyebrow { color: #944122; margin-bottom: 12px; }
+.film-intro h2 { font-size: clamp(36px, 3.9vw, 56px); letter-spacing: -.055em; }
+.film-intro h2 em { font: italic 400 1.1em/.92 Georgia, 'Times New Roman', serif; }
+.film-intro > p, .takeaway p { color: #394b56; text-wrap: pretty; }
+.film-intro > p { max-width: 478px; }
+.film {
+  --soft: #b7cbda;
+  --thin: 1px solid #a9cbe336;
+  background: #10283c;
+  color: var(--paper);
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 24px 45px -38px #061a2fba;
+  font-variant-numeric: tabular-nums;
+}
+.film button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.method-strip, .same, .constants, .transport, .measurements > div { display: flex; justify-content: space-between; align-items: center; }
+.method-strip {
+  background: #0b2031;
+  padding: 15px 3.4%;
+  border-bottom: var(--thin);
+  color: var(--soft);
+  font-size: clamp(13px, 1.06vw, 16px);
+}
+.file-label, .method-strip code { font-family: var(--mono); }
+.file-label { color: var(--yellow); }
+.method-strip code { color: var(--paper); }
+.same, .constants { gap: 1.1em; }
+.constants b { color: #99ecd2; font-weight: 560; }
+.review-stage { display: grid; grid-template-columns: 53% minmax(0,1fr); }
+.drawing {
+  padding: 24px 9% 24px 6.5%;
+  background: radial-gradient(circle, #a8cfe22b .84px, transparent .94px) 0 0 / 16px 16px;
+  border-right: var(--thin);
+}
+.flow { position: relative; height: clamp(340px, 27vw, 388px); }
+.flow-title, .step { position: absolute; display: flex; align-items: center; inset-inline: 0; font-family: var(--mono); }
+.flow-title { font-size: clamp(14px, 1.15vw, 17px); color: #f7f3dc; height: 8%; }
+.flow-title::before { content: '@Test'; color: var(--yellow); margin-right: 1.25em; }
+.step {
+  color: #10283c;
+  border-radius: 4px;
+  line-height: 1;
+  padding-inline: 3%;
+  font-size: clamp(13px, 1.19vw, 17px);
+  white-space: nowrap;
+  will-change: transform;
+}
+.step[data-role=Arrange] { background: #b5dbf6; }
+.step[data-role=Act] { background: #ffc058; }
+.step[data-role=Assert] { background: #ff9775; }
+.step span { font: 650 .89em Geist, sans-serif; min-width: 23%; }
+.step code { font: inherit; letter-spacing: -.02em; }
+.brace { border: 2px solid var(--yellow); border-left: 0; position: absolute; right: -5%; width: 3%; border-radius: 0 4px 4px 0; transform-origin: center top; }
+.pair-one { top: 42%; height: 25%; }
+.pair-two { top: 71%; height: 25%; }
+.pre-check { top: 26%; height: 11.5%; border-color: #ff9775; }
+.insight {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(26px, 2.7vw, 40px) 8%;
+}
+.narration .eyebrow { color: var(--yellow); font-size: .77rem; }
+.narration h3 { font-size: clamp(27px, 2.6vw, 37px); margin-block: 10px 13px; }
+.scene-copy { font-size: clamp(15px, 1.21vw, 18px); line-height: 1.48; color: #d3e2ea; text-wrap: pretty; }
+.measurements { margin: 22px 0 0; font-size: clamp(14px, 1.1vw, 16px); }
+.measurements > div { border-top: var(--thin); padding-block: 7px; }
+.measurements dd { margin: 0; font: 600 1.18em var(--mono); color: var(--yellow); }
+.film figcaption { margin: 0; padding: 17px 3.4%; color: inherit; border-top: var(--thin); background: #0b2031; }
+
+.takeaway { grid-template-columns: 38% 57%; gap: 5%; align-items: start; margin-top: clamp(44px, 5vw, 72px); }
+.takeaway h3 { font-size: clamp(27px, 2.7vw, 39px); line-height: 1.09; }
+.takeaway p + p { margin-top: .72em; }
+.takeaway p a { text-decoration: underline; text-underline-offset: 3px; }
+.explore-issues { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; margin-top: .5em; }
+.explore-issues:hover { text-decoration: underline; text-underline-offset: 4px; }
+.explore-issues:hover .arrow { transform: translateY(3px); }
+.fallback { padding: 22px; background: var(--ink); color: var(--paper); }
+@media (max-width: 960px) {
+  #title { font-size: 7.05vw; }
+  .film-intro > p, .takeaway p { font-size: 16px; }
+  .transport { gap: 15px; }
+  .step { font-size: clamp(11.7px, 1.53vw, 14px); }
+  .insight { padding: 24px 6%; }
+  .measurements { font-size: 13px; }
+  .chapters button { font-size: 12px; }
+  .narration .eyebrow { font-size: 11px; }
+}
+@media (max-width: 720px) {
+  #title { font-size: min(14.1vw, 85px); }
+  header nav div { gap: clamp(11px, 3.4vw, 18px); }
+  .film-intro, .takeaway, .review-stage { display: block; }
+  .architecture { padding-block: 30px 41px; }
+  .film-intro .eyebrow { font-size: clamp(10px, 2.6vw, 12px); letter-spacing: .03em; margin-bottom: 9px; gap: .56em; }
+  .film-intro h2 { font-size: clamp(33px, 8vw, 42px); }
+  .film-intro > p { font-size: 15px; line-height: 1.39; margin-top: 12px; }
+  .film-intro { margin-bottom: 18px; }
+  .film { margin-inline: -2.1vw; border-radius: 8px; }
+  .file-label, .same span { display: none; }
+  .method-strip { padding: 12px 4%; font-size: clamp(11px, 3.1vw, 14px); }
+  .same, .constants { gap: .7em; }
+  .drawing { padding: 12px 8% 10px 4.5%; border: 0; }
+  .flow { height: clamp(253px, 66vw, 310px); }
+  .flow-title { font-size: 12px; }
+  .step { font-size: clamp(11.5px, 3.24vw, 15px); }
+  .insight { padding: 13px 4.5% 5px; border-top: var(--thin); }
+  .narration { min-height: 126px; }
+  .narration h3 { font-size: 23px; margin-block: 4px 6px; }
+  .scene-copy { font-size: 14px; line-height: 1.36; }
+  .measurements { display: grid; grid-template-columns: .69fr 1fr 1.2fr; gap: 9px; margin-top: 9px; font-size: 11px; line-height: 1.28; color: var(--soft); }
+  .measurements > div { display: flex; flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: 2px; }
+  .measurements dd { font-size: 16px; }
+  .film figcaption { padding-block: 11px; }
+  .transport { gap: 9px; }
+  .transport > button { height: 35px; width: 35px; }
+  .transport > button svg { width: 17px; height: 17px; }
+  .chapters { gap: 5px; grid-template-columns: .79fr 1fr 1.28fr 1fr; }
+  .chapters button { font-size: clamp(10px, 2.86vw, 13px); text-align: center; line-height: 1.14; padding-top: 6px; min-height: 43px; letter-spacing: -.028em; }
+  .takeaway { margin-top: 30px; }
+  .takeaway h3 { margin-bottom: 18px; font-size: 31px; }
+}
+@media (max-width: 374px) {
+  header nav div { gap: 10px; }
+  .step { font-size: 10.85px; }
+  .flow { height: 238px; }
+  .narration { min-height: 121px; }
+  .film-intro h2 { font-size: 30px; }
+  .transport { gap: 8px; }
+  .transport > button { width: 31px; height: 31px; }
+  .chapters { gap: 4px; }
+  .chapters button { font-size: 9.8px; }
+  .scene-copy { font-size: 13px; }
+}
