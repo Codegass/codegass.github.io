@@ -1,4 +1,7 @@
 /* Keep the subtitle balanced below the original question. */
+.headline { container-type: inline-size; }
+#title { font-size: min(5vw, 66px); font-size: 12.1cqi; line-height: 1.02; }
+#title em { font-size: 1.12em; }
 .lead p { text-wrap: balance; }
 #watch svg { transition: transform .24s; }
 #watch:hover svg { transform: translateX(2px); }
