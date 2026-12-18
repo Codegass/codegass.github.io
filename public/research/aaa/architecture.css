@@ -1,6 +1,5 @@
-/* The editorial opening and interactive short use the same type and palette. */
-#title { font-size: min(6.85vw, 91px); line-height: .99; }
-#title em { font-size: 1.12em; }
+/* Keep the subtitle balanced below the original question. */
+.lead p { text-wrap: balance; }
 #watch svg { transition: transform .24s; }
 #watch:hover svg { transform: translateX(2px); }
 .architecture { padding: clamp(35px, 4vw, 62px) 0 clamp(60px, 6vw, 90px); border-bottom: 1px solid var(--rule); }
@@ -105,7 +104,6 @@
 .explore-issues:hover .arrow { transform: translateY(3px); }
 .fallback { padding: 22px; background: var(--ink); color: var(--paper); }
 @media (max-width: 960px) {
-  #title { font-size: 7.05vw; }
   .film-intro > p, .takeaway p { font-size: 16px; }
   .transport { gap: 15px; }
   .step { font-size: clamp(11.7px, 1.53vw, 14px); }
@@ -115,7 +113,6 @@
   .narration .eyebrow { font-size: 11px; }
 }
 @media (max-width: 720px) {
-  #title { font-size: min(14.1vw, 85px); }
   header nav div { gap: clamp(11px, 3.4vw, 18px); }
   .film-intro, .takeaway, .review-stage { display: block; }
   .architecture { padding-block: 30px 41px; }
