@@ -3,28 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AAA Test Structure · Chenhao Wei</title>
-  <meta name="description" content="Explore Arrange, Act, Assert with interactive Java examples and findings from seven open-source projects and three projects at Envestnet. Two IEEE TSE studies by Chenhao Wei and colleagues.">
+  <title>AAA · Test Architecture in the AI Era · Chenhao Wei</title>
+  <meta name="description" content="How do you review AI-generated unit tests beyond code coverage? Try an animated example of Arrange, Act, Assert and explore two IEEE TSE studies by Chenhao Wei and colleagues.">
   <meta name="theme-color" content="#fb784e">
   <link rel="canonical" href="https://chenhao.phd/research/aaa/">
-  <meta property="og:title" content="AAA Test Structure · How do we structure unit tests?">
-  <meta property="og:description" content="Follow a unit test line by line, explore 735 open-source tests and compare the findings with an industry replication at Envestnet.">
+  <meta property="og:title" content="AAA · Test Architecture in the AI Era">
+  <meta property="og:description" content="Two suites can cover the same methods with very different designs. Explore seven AAA issues and see how to review AI-generated tests.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://chenhao.phd/research/aaa/">
-  <meta property="og:image" content="https://chenhao.phd/research/aaa/preview.png">
+  <meta property="og:image" content="https://chenhao.phd/research/aaa/architecture.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Three overlapping letters A, for Arrange, Act and Assert.">
+  <meta property="og:image:alt" content="Test Architecture in the AI era. Arrange, Act, Assert.">
   <link rel="icon" href="../art/aaa.svg" type="image/svg+xml">
   <link rel="preload" href="../geoselect/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script defer src="study.js"></script>
+  <link rel="stylesheet" href="architecture.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script defer src="study.js?v=2"></script>
+  <script defer src="architecture.js"></script>
 </head>
 <body>
   <header>
     <nav class="wrap" aria-label="Project navigation">
       <a class="back" href="/"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Home</a>
-      <div><a href="#example">Example</a><a href="#findings">Findings</a><a href="#papers">Papers</a></div>
+      <div><a href="#architecture">Demo</a><a href="#example">Issues</a><a href="#findings">Findings</a><a href="#papers">Papers</a></div>
     </nav>
   </header>
   <main>
@@ -32,7 +35,7 @@
       <section class="intro wrap" aria-labelledby="title">
         <div class="headline">
           <p class="eyebrow">AAA Test Structure <span>/</span> IEEE TSE 2025 &amp; 2026</p>
-          <h1 id="title">How do we <br>structure <br><em>unit tests?</em></h1>
+          <h1 id="title">Test <br>Architecture <br><em>in the AI era</em></h1>
         </div>
         <figure class="monogram" aria-label="AAA stands for Arrange, Act, Assert">
           <svg aria-hidden="true" viewBox="0 0 720 500" width="720" height="500">
@@ -66,34 +69,140 @@
           </svg>
         </figure>
         <div class="lead">
-          <p>We studied how developers use Arrange, Act and Assert in seven open-source Java projects and three projects at Envestnet.</p>
+          <p>When AI generates a suite of passing tests, how do we measure its quality beyond coverage? With Arrange, Act, Assert (AAA), we can study how each test is built.</p>
           <div class="actions">
-            <a class="primary" href="#example">Try an example <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="primary" href="#architecture" id="watch"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1v14l12-7z"/></svg>Watch the demo</a>
             <a href="#papers">Papers &amp; data <span class="arrow" aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
     </div>
 
-    <section class="wrap section split" id="example" aria-labelledby="pattern-title">
-      <div>
-        <p class="eyebrow">01 <span>/</span> The pattern</p>
-        <h2 id="pattern-title">Three steps, <br>one test.</h2>
-        <p class="body">Arrange the starting state. Act on the object under test. Assert that the outcome matches what you expected.</p>
-        <div class="choices" role="group" aria-label="Choose a test structure" hidden>
-          <button data-case="classic" aria-pressed="true">Classic AAA</button>
-          <button data-case="multiple" aria-pressed="false">Multiple AAA</button>
-          <button data-case="missing" aria-pressed="false">Missing Assert</button>
-          <button data-case="early" aria-pressed="false">Assert Precondition</button>
+    <section class="wrap architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="film-intro">
+        <div>
+          <p class="eyebrow">Test architecture <span>/</span> An illustrative review</p>
+          <h2 id="architecture-title">Same coverage.<br><em>Different structure.</em></h2>
+        </div>
+        <p>An AI assistant drafts a passing cart test. The team wants to verify three independent behaviors. How clearly does the test express each one?</p>
+      </div>
+      <figure class="film" aria-label="Animated review of a unit test" hidden>
+        <div class="method-strip">
+          <span class="file-label">CartTest.java</span>
+          <span class="same"><span>Methods covered</span> <code>add · size · clear</code></span>
+          <span class="constants"><span>3 assertions</span><b>✓ Passing</b></span>
+        </div>
+        <div class="review-stage">
+          <div class="drawing" aria-hidden="true">
+            <div class="flow">
+              <div class="flow-title main-test">cartLifecycle()</div>
+              <div class="flow-title extra-title">addsBook()</div>
+              <div class="flow-title extra-title">clearsCart()</div>
+              <div class="step" data-role="Arrange"><span>Arrange</span><code>Cart c = new Cart();</code></div>
+              <div class="step" data-role="Assert"><span>Assert</span><code>assertEquals(0, c.size());</code></div>
+              <div class="step" data-role="Act"><span>Act</span><code>c.add(book);</code></div>
+              <div class="step" data-role="Assert"><span>Assert</span><code>assertEquals(1, c.size());</code></div>
+              <div class="step" data-role="Act"><span>Act</span><code>c.clear();</code></div>
+              <div class="step" data-role="Assert"><span>Assert</span><code>assertEquals(0, c.size());</code></div>
+              <div class="step" data-role="Arrange"><span>Arrange</span><code>Cart c = new Cart();</code></div>
+              <div class="step" data-role="Arrange"><span>Arrange</span><code>Cart c = cartWith(book);</code></div>
+              <i class="brace pair-one"></i><i class="brace pair-two"></i><i class="brace pre-check"></i>
+            </div>
+          </div>
+          <div class="insight" aria-live="polite" aria-atomic="true">
+            <div class="narration">
+              <p class="eyebrow" id="scene-kicker"></p>
+              <h3 id="scene-title"></h3>
+              <p class="scene-copy" id="scene-copy"></p>
+            </div>
+            <dl class="measurements">
+              <div><dt>Test cases</dt><dd>1</dd></div>
+              <div><dt>Most actions in one test</dt><dd>2</dd></div>
+              <div><dt>Assertions before the first action</dt><dd>1</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>
+          <div class="transport" role="group" aria-label="Animation controls">
+            <button type="button" class="toggle" aria-label="Play animation">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path class="play-glyph" d="M6 3.5v17L21 12Z"/>
+                <path class="pause-glyph" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+              </svg>
+            </button>
+            <div class="chapters">
+              <button type="button">AI draft</button>
+              <button type="button">Multiple AAA</button>
+              <button type="button">Assert Precondition</button>
+              <button type="button">Refactor</button>
+            </div>
+            <button type="button" class="restart" aria-label="Replay from the beginning">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+                <path d="M4 11a8 8 0 1 1 1 5M4 4v7h7"/>
+              </svg>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+      <noscript><p class="fallback">One cart test checks the initial size, adds a book and checks the size, then clears the cart and checks again. This mixes two action–assertion cycles with a precondition check. Three independent tests can cover the same methods and retain all three assertions.</p></noscript>
+      <div class="takeaway">
+        <h3>Measuring the quality<br>of an AI test suite</h3>
+        <div>
+          <p>Coverage measures how much production code a suite exercises. <strong>Test architecture</strong> describes how each test connects its setup, actions and checks. AAA makes that structure measurable.</p>
+          <p>Tag each statement, then measure the share of tests with each issue. In our <a href="#findings">2025 open-source sample</a>, 130 of 735 tests (17.7%) had Multiple AAA and 15 (2.0%) had Assert Precondition.</p>
+          <p>We propose using the same measures to prioritize review of AI-generated tests. A sequence can belong together when the sequence itself is the behavior under test.</p>
+          <a class="explore-issues" href="#example">Explore all seven issues <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="editor">
-        <div class="file"><span>CartTest.java</span><span>Illustrative example</span></div>
-        <div aria-live="polite" aria-atomic="true">
-          <pre><code id="code"><span class="line">@Test</span><span class="line">void addBook() {</span><span class="line arrange">  Cart cart = new Cart();<b>Arrange</b></span><span class="line act">  cart.add("book");<b>Act</b></span><span class="line assert">  assertEquals(1, cart.size());<b>Assert</b></span><span class="line">}</span></code></pre>
-          <p id="explanation">Start with an empty cart, add one book, then check that the cart contains one item.</p>
+    </section>
+
+    <section class="wrap section" id="example" aria-labelledby="pattern-title">
+      <div class="catalog-intro">
+        <div>
+          <p class="eyebrow">01 <span>/</span> Test architecture</p>
+          <h2 id="pattern-title">Seven issues in<br> unit test design.</h2>
         </div>
-      </figure>
+        <p class="body">Three issues change the sequence of Arrange, Act and Assert. Four others can make a single step harder to follow, even when the sequence looks right.</p>
+      </div>
+      <div class="catalog-body">
+        <div class="choices" role="group" aria-label="Compare test structures" hidden>
+          <div class="case-list" role="group" aria-labelledby="deviations-heading">
+            <h3 id="deviations-heading">AAA deviations</h3>
+            <button type="button" data-case="multiple" aria-pressed="true">Multiple AAA</button>
+            <button type="button" data-case="early" aria-pressed="false">Assert Precondition</button>
+            <button type="button" data-case="missing" aria-pressed="false">Missing Assert</button>
+          </div>
+          <div class="case-list" role="group" aria-labelledby="design-heading">
+            <h3 id="design-heading">Design issues within A blocks</h3>
+            <button type="button" data-case="quit" aria-pressed="false">Arrange &amp; Quit <small>Arrange</small></button>
+            <button type="button" data-case="acts" aria-pressed="false">Multiple Acts <small>Act</small></button>
+            <button type="button" data-case="suppressed" aria-pressed="false">Suppressed Exception <small>Act</small></button>
+            <button type="button" data-case="obscure" aria-pressed="false">Obscure Assert <small>Assert</small></button>
+          </div>
+          <button type="button" class="baseline" data-case="classic" aria-pressed="false">Classic AAA <small>Reference</small></button>
+        </div>
+        <noscript>
+          <div class="case-summary">
+            <h3>AAA deviations</h3>
+            <p><b>Multiple AAA</b> combines independent scenarios. <b>Assert Precondition</b> checks a prerequisite before the action. <b>Missing Assert</b> leaves the outcome unspecified.</p>
+            <h3>Design issues within A blocks</h3>
+            <p><b>Arrange &amp; Quit</b> exits silently during setup. <b>Multiple Acts</b> combines distinct operations. <b>Suppressed Exception</b> hides an unexpected exception. <b>Obscure Assert</b> buries the expected outcome in control flow.</p>
+            <h3>Classic AAA</h3>
+            <p>Start with an empty cart, add a book, then check that the cart contains one item.</p>
+          </div>
+        </noscript>
+        <figure class="editor" aria-labelledby="case-title">
+          <div class="file"><span>CartTest.java</span><span>Illustrative example</span></div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="case-head">
+              <p id="case-meta">AAA deviation · 130 tags in 735 tests</p>
+              <h3 id="case-title">Multiple AAA</h3>
+            </div>
+            <pre><code id="code"><span class="line">@Test</span><span class="line">void addItems() {</span><span class="line arrange">  Cart cart = new Cart();<b>Arrange</b></span><span class="line act">  cart.add("book");<b>Act</b></span><span class="line assert">  assertEquals(1, cart.size());<b>Assert</b></span><span class="line arrange">  cart = new Cart();<b>Arrange</b></span><span class="line act">  cart.add("pen");<b>Act</b></span><span class="line assert">  assertEquals(1, cart.size());<b>Assert</b></span><span class="line">}</span></code></pre>
+            <p id="explanation">The test starts over with a second cart. Give each scenario its own test, or parameterize the item so each run has one setup, one action and one check.</p>
+          </div>
+        </figure>
+      </div>
     </section>
 
     <div class="ink">
